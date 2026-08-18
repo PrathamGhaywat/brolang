@@ -2,5 +2,14 @@
 name = "brolang"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+description = "A sigma-certified programming language for the terminally online"
 
 [dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
