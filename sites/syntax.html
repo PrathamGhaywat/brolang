@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Syntax — Brolang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">brolang<span>.</span></a>
+            <div class="links">
+                <a href="index.html">home</a>
+                <a href="syntax.html">syntax</a>
+                <a href="builtins.html">stdlib</a>
+                <a href="examples.html">examples</a>
+                <a href="errors.html">errors</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Language reference</h1>
+        <p class="tagline">every statement ends with bro. block-opening statements end with bro too. blocks close with <code>end bro</code>.</p>
+
+        <h2>Statements</h2>
+        <table>
+            <tr><th>What</th><th>Brolang</th></tr>
+            <tr><td>Variable declaration</td><td><code><span class="keyword">sigma</span> x = 10 bro</code></td></tr>
+            <tr><td>Assignment</td><td><code>x = x + 1 bro</code></td></tr>
+            <tr><td>Function declaration</td><td><code><span class="keyword">rizz</span> add(a, b) bro ... <span class="keyword">end</span> bro</code></td></tr>
+            <tr><td>Return</td><td><code><span class="keyword">gyatt</span> a + b bro</code></td></tr>
+            <tr><td>While loop</td><td><code><span class="keyword">skibidi</span> x &gt; 0 bro ... <span class="keyword">end</span> bro</code></td></tr>
+            <tr><td>If / else</td><td><code><span class="keyword">if</span> x &gt; 0 bro ... <span class="keyword">else</span> bro ... <span class="keyword">end</span> bro</code></td></tr>
+            <tr><td>Logical NOT</td><td><code><span class="keyword">bruh</span> x</code></td></tr>
+            <tr><td>Comment</td><td><code><span class="keyword">brainrot</span> this is ignored</code>, also <code>//</code> and <code>#</code></td></tr>
+        </table>
+
+        <h2>Values</h2>
+        <pre><code><span class="keyword">sigma</span> n = 6_7 bro            <span class="keyword">#</span> number, equals 67
+<span class="keyword">sigma</span> s = "locked in" bro    <span class="keyword">#</span> string
+<span class="keyword">sigma</span> b = true bro            <span class="keyword">#</span> bool
+<span class="keyword">sigma</span> arr = [1, 2, 3] bro     <span class="keyword">#</span> array
+<span class="keyword">sigma</span> nothing = null bro      <span class="keyword">#</span> the void</code></pre>
+
+        <p>
+            Truthiness: <code>false</code>, <code>0</code>, <code>""</code>,
+            <code>null</code>, and empty arrays are falsy. Everything else is
+            truthy.
+        </p>
+
+        <h2>Operators</h2>
+        <table>
+            <tr><th>Category</th><th>Operators</th></tr>
+            <tr><td>Arithmetic</td><td><code>+ - * / %</code>, unary <code>-</code></td></tr>
+            <tr><td>Comparison</td><td><code>&gt; &gt;= &lt; &lt;= == !=</code></td></tr>
+            <tr><td>Logical</td><td><code>and</code>, <code>or</code> (short-circuit), <code>bruh</code> (not)</td></tr>
+        </table>
+        <p>
+            <code>+</code> adds numbers, or concatenates when either side is a
+            string. Division or modulo by zero raises a runtime error
+            (bro is cooked).
+        </p>
+
+        <h2>Keywords</h2>
+        <table>
+            <tr><th>Keyword</th><th>Meaning</th></tr>
+            <tr><td><span class="keyword">sigma</span></td><td>declare a variable</td></tr>
+            <tr><td><span class="keyword">rizz</span></td><td>declare a function; as an expression, <code>rizz(...)</code> calls the string-conversion builtin</td></tr>
+            <tr><td><span class="keyword">gyatt</span></td><td>return</td></tr>
+            <tr><td><span class="keyword">skibidi</span></td><td>while loop</td></tr>
+            <tr><td><span class="keyword">if</span> / <span class="keyword">else</span> / <span class="keyword">end</span></td><td>conditionals and block closing</td></tr>
+            <tr><td><span class="keyword">bro</span></td><td>statement terminator</td></tr>
+            <tr><td><span class="keyword">bruh</span></td><td>logical NOT</td></tr>
+            <tr><td><span class="keyword">and</span> / <span class="keyword">or</span></td><td>logical operators</td></tr>
+            <tr><td><span class="keyword">brainrot</span></td><td>line comment</td></tr>
+            <tr><td><span class="keyword">null</span></td><td>the void</td></tr>
+            <tr><td><span class="keyword">true</span>, <span class="keyword">false</span></td><td>the truth</td></tr>
+            <tr><td><span class="keyword">based</span>, <span class="keyword">no_cap</span>, <span class="keyword">bet</span>, <span class="keyword">W</span></td><td>also <code>true</code></td></tr>
+            <tr><td><span class="keyword">cringe</span>, <span class="keyword">cap</span>, <span class="keyword">L</span></td><td>also <code>false</code></td></tr>
+        </table>
+
+        <h2>Functions</h2>
+        <pre><code><span class="keyword">rizz</span> fib(n) bro
+    <span class="keyword">if</span> n &lt;= 1 bro
+        <span class="keyword">gyatt</span> n bro
+    <span class="keyword">end</span> bro
+    <span class="keyword">gyatt</span> fib(n - 1) + fib(n - 2) bro
+<span class="keyword">end</span> bro
+
+print(fib(10)) bro   <span class="keyword">#</span> 55</code></pre>
+        <p>
+            Functions are not first-class values yet; they live in a function
+            table and are called by name. Recursion works. Each call gets its
+            own scope, and assigning an outer variable mutates it in place.
+        </p>
+
+        <div class="callout">
+            The REPL persists variables and functions between lines and keeps
+            prompting until you close open blocks:
+            <pre><code>bro&gt; sigma x = 10 bro
+bro&gt; print(x) bro
+10
+bro&gt; exit bro
+later bro</code></pre>
+        </div>
+    </main>
+    <footer>Brolang v1.0.0 — MIT licensed. go outside bro.</footer>
+</body>
+</html>

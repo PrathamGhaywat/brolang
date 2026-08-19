@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Examples — Brolang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">brolang<span>.</span></a>
+            <div class="links">
+                <a href="index.html">home</a>
+                <a href="syntax.html">syntax</a>
+                <a href="builtins.html">stdlib</a>
+                <a href="examples.html">examples</a>
+                <a href="errors.html">errors</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Examples</h1>
+        <p class="tagline">progressively unhinged, all of them run.</p>
+        <p>
+            These live in <code>examples/</code> in the repository:
+            <code>hello.bro</code>, <code>variables.bro</code>,
+            <code>math.bro</code>, <code>conditions.bro</code>,
+            <code>loops.bro</code>, <code>functions.bro</code>,
+            <code>fibonacci.bro</code>, and <code>brainrot.bro</code>.
+        </p>
+
+        <h2>hello.bro</h2>
+        <pre><code><span class="keyword">brainrot</span> the classic. we are SO back.
+print("hello, world") bro
+print("brolang is based") bro
+touch_grass() bro</code></pre>
+
+        <h2>math.bro</h2>
+        <pre><code><span class="keyword">sigma</span> x = 6_7 bro
+<span class="keyword">sigma</span> y = 13 bro
+
+print("x + y = " + (x + y)) bro
+print("x / y = " + (x / y)) bro
+print("mog(x, y) = " + mog(x, y)) bro
+print("fanum_tax(x, y) = " + fanum_tax(x, y)) bro
+print("diff(x, y) = " + diff(x, y)) bro</code></pre>
+
+        <h2>conditions.bro</h2>
+        <pre><code><span class="keyword">sigma</span> score = 75 bro
+
+<span class="keyword">if</span> score &gt;= 90 bro
+    print("sigma territory") bro
+<span class="keyword">else</span> bro
+    <span class="keyword">if</span> score &gt;= 50 bro
+        print("mid but not cooked") bro
+    <span class="keyword">else</span> bro
+        print("we are so cooked") bro
+    <span class="keyword">end</span> bro
+<span class="keyword">end</span> bro</code></pre>
+
+        <h2>loops.bro</h2>
+        <pre><code><span class="keyword">sigma</span> i = 5 bro
+<span class="keyword">skibidi</span> i &gt; 0 bro
+    print("skibidi " + i) bro
+    i = i - 1 bro
+<span class="keyword">end</span> bro
+print("we are so back") bro</code></pre>
+
+        <h2>fibonacci.bro</h2>
+        <pre><code><span class="keyword">rizz</span> fib(n) bro
+    <span class="keyword">if</span> n &lt;= 1 bro
+        <span class="keyword">gyatt</span> n bro
+    <span class="keyword">end</span> bro
+    <span class="keyword">gyatt</span> fib(n - 1) + fib(n - 2) bro
+<span class="keyword">end</span> bro
+
+<span class="keyword">sigma</span> i = 0 bro
+<span class="keyword">skibidi</span> i &lt; 10 bro
+    print("fib(" + i + ") = " + fib(i)) bro
+    i = i + 1 bro
+<span class="keyword">end</span> bro</code></pre>
+
+        <h2>brainrot.bro (maximum)</h2>
+        <pre><code><span class="keyword">sigma</span> aura = 100 bro
+<span class="keyword">sigma</span> grindset = [] bro
+
+<span class="keyword">rizz</span> farm_aura() bro
+    aura = aura + 10 bro
+    <span class="keyword">gyatt</span> aura bro
+<span class="keyword">end</span> bro
+
+<span class="keyword">rizz</span> add_to_grindset(item) bro
+    push(grindset, item) bro
+    <span class="keyword">gyatt</span> len(grindset) bro
+<span class="keyword">end</span> bro
+
+print("starting aura: " + aura) bro
+print("farm: +10 -&gt; " + farm_aura()) bro
+
+add_to_grindset("mew") bro
+add_to_grindset("looksmaxxing") bro
+add_to_grindset("six_seven") bro
+print("the grindset: " + rizz(grindset)) bro
+
+<span class="keyword">skibidi</span> len(grindset) &gt; 0 bro
+    pop(grindset) bro
+<span class="keyword">end</span> bro
+
+ratio(aura) bro
+six_seven() bro
+touch_grass() bro
+let_him_cook() bro
+sigma_grindset() bro
+lock_in() bro
+
+print("final aura: " + aura) bro</code></pre>
+
+        <div class="callout">
+            Run any of these with <code>brolang examples/&lt;name&gt;.bro</code>,
+            or <code>cargo run -- examples/&lt;name&gt;.bro</code> from a source
+            checkout.
+        </div>
+    </main>
+    <footer>Brolang v1.0.0 — MIT licensed. go outside bro.</footer>
+</body>
+</html>

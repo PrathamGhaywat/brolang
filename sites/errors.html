@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Errors — Brolang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">brolang<span>.</span></a>
+            <div class="links">
+                <a href="index.html">home</a>
+                <a href="syntax.html">syntax</a>
+                <a href="builtins.html">stdlib</a>
+                <a href="examples.html">examples</a>
+                <a href="errors.html">errors</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Errors</h1>
+        <p class="tagline">technically useful and terminally online. every error includes a line and column.</p>
+
+        <h2>Shape</h2>
+        <pre><code>RUNTIME ERROR: Bro is cooked.
+  at line 7, column 12
+  division by zero</code></pre>
+
+        <p>
+            Errors come in three kinds — <code>LEX ERROR</code>,
+            <code>PARSE ERROR</code>, and <code>RUNTIME ERROR</code> — each
+            with a joke headline, a source location, and a technical note.
+        </p>
+
+        <h2>The classics</h2>
+        <table>
+            <tr><th>Situation</th><th>What brolang says</th></tr>
+            <tr><td>missing <code>bro</code></td><td><code>You really forgot your bro?</code></td></tr>
+            <tr><td>unknown keyword</td><td><code>Who invited 'foo' bro?</code></td></tr>
+            <tr><td>undefined variable</td><td><code>That variable has negative aura.</code></td></tr>
+            <tr><td>unexpected token</td><td><code>What the skibidi are you doing?</code></td></tr>
+            <tr><td>division by zero</td><td><code>Bro is cooked.</code></td></tr>
+            <tr><td>return at top level</td><td><code>Bro is gyatting where he shouldn't.</code></td></tr>
+            <tr><td>bad function call arity</td><td><code>That call has a skill issue.</code></td></tr>
+            <tr><td>calling an unknown function</td><td><code>Who invited that function bro?</code></td></tr>
+            <tr><td>infinite loop</td><td><code>Bro got stuck in the skibidi.</code></td></tr>
+            <tr><td>unterminated string</td><td><code>Bro left the string hanging.</code></td></tr>
+            <tr><td><code>pop()</code> on an empty array</td><td><code>Bro popped the void.</code></td></tr>
+        </table>
+
+        <h2>Debugging is not impossible</h2>
+        <p>
+            The jokes never replace the useful part. Every error carries a
+            real message and a real location, so you can find the line, fix the
+            bug, and keep your aura.
+        </p>
+        <pre><code>PARSE ERROR: You really forgot your bro?
+  at line 3, column 1
+  expected 'bro', got end of file</code></pre>
+
+        <div class="callout">
+            Safety rail: execution stops after 100,000,000 steps, so an
+            infinite <code>skibidi</code> becomes a runtime error instead of a
+            hang. Bro got stuck in the skibidi.
+        </div>
+    </main>
+    <footer>Brolang v1.0.0 — MIT licensed. go outside bro.</footer>
+</body>
+</html>

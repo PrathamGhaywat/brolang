@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brolang — a sigma-certified programming language</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">brolang<span>.</span></a>
+            <div class="links">
+                <a href="index.html">home</a>
+                <a href="syntax.html">syntax</a>
+                <a href="builtins.html">stdlib</a>
+                <a href="examples.html">examples</a>
+                <a href="errors.html">errors</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Brolang</h1>
+        <p class="tagline">a sigma-certified programming language for the terminally online</p>
+
+        <p>
+            Brolang is a real, functional programming language written in Rust.
+            Every keyword sounds like it fell out of a TikTok comment section,
+            but underneath the absurd vocabulary is a serious little compiler
+            front-end and a tree-walking interpreter. The engineering is not
+            stupid. The language very much is.
+        </p>
+
+        <pre><code><span class="keyword">sigma</span> aura = 100 bro
+
+<span class="keyword">rizz</span> mog(a, b) bro
+    <span class="keyword">gyatt</span> a + b bro
+<span class="keyword">end</span> bro
+
+<span class="keyword">skibidi</span> aura &gt; 0 bro
+    print("sigma aura detected") bro
+    aura = aura - 1 bro
+<span class="keyword">end</span> bro</code></pre>
+
+        <h2>Install</h2>
+        <p>Requires a recent Rust toolchain. Zero dependencies.</p>
+
+        <h3>From source</h3>
+        <pre><code>git clone https://github.com/PrathamGhaywat/brolang.git
+cd brolang
+cargo build --release
+./target/release/brolang --version</code></pre>
+
+        <h3>Install script</h3>
+        <p>
+            Downloads a prebuilt binary from GitHub Releases, falling back to
+            <code>cargo install</code>.
+        </p>
+        <pre><code># unix (linux / macos)
+curl -fsSL https://raw.githubusercontent.com/PrathamGhaywat/brolang/main/scripts/install.sh | sh
+
+# windows (powershell)
+irm https://raw.githubusercontent.com/PrathamGhaywat/brolang/main/scripts/install.ps1 | iex</code></pre>
+
+        <h3>Run it</h3>
+        <pre><code>brolang                          # REPL
+brolang examples/hello.bro       # run a file
+brolang --help                   # usage
+brolang --locked-in              # performance mode (vibes)</code></pre>
+
+        <h2>The docs</h2>
+        <table>
+            <tr><th>Page</th><th>What it covers</th></tr>
+            <tr><td><a href="syntax.html">syntax</a></td><td>statements, expressions, keywords, types, operators</td></tr>
+            <tr><td><a href="builtins.html">stdlib</a></td><td>the standard library, all of it actually works</td></tr>
+            <tr><td><a href="examples.html">examples</a></td><td>runnable programs from hello to maximum brainrot</td></tr>
+            <tr><td><a href="errors.html">errors</a></td><td>runtime and parse errors, technically useful and terminally online</td></tr>
+        </table>
+
+        <h2>Architecture</h2>
+        <pre><code>Source Code
+    ↓
+Lexer            src/lexer.rs      text → tokens
+    ↓
+Parser           src/parser.rs     recursive descent → AST
+    ↓
+AST              src/ast.rs
+    ↓
+Interpreter      src/interpreter.rs  tree-walking evaluator
+    ↓
+Output           src/builtins.rs   print, yap, and friends</code></pre>
+
+        <div class="callout">
+            Numbers are <code>f64</code> everywhere, so <code>6_7</code> is a
+            perfectly valid literal (it equals <code>67</code>). Arrays are
+            reference-counted, so <code>push</code> and <code>pop</code> mutate
+            in place. Functions are declared with <code>rizz</code> and called
+            by name; recursion works.
+        </div>
+    </main>
+    <footer>Brolang v1.0.0 — MIT licensed. go outside bro.</footer>
+</body>
+</html>

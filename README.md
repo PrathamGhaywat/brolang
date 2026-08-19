@@ -39,11 +39,38 @@ built the way a boring, responsible project would be built.
 You need a recent Rust toolchain (we build with Rust 1.97+, edition 2024). No
 external crates, no dependencies, no node_modules, no aurora borealis.
 
+### Prebuilt binaries (fastest)
+
+The quick way: download the prebuilt binary for your platform from
+[Releases](https://github.com/PrathamGhaywat/brolang/releases).
+
+**unix (linux / macos):**
+
 ```bash
+curl -fsSL https://raw.githubusercontent.com/PrathamGhaywat/brolang/main/scripts/install.sh | sh
+```
+
+**windows (powershell):**
+
+```powershell
+irm https://raw.githubusercontent.com/PrathamGhaywat/brolang/main/scripts/install.ps1 | iex
+```
+
+The install script grabs a prebuilt binary from the latest GitHub release, and
+falls back to `cargo install` when no prebuilt matches your platform. Set
+`BROLANG_INSTALL_DIR` to pick an install directory.
+
+### From source
+
+```bash
+git clone https://github.com/PrathamGhaywat/brolang.git
+cd brolang
 cargo build --release
 ```
 
-The binary lands at `target/release/brolang`.
+The binary lands at `target/release/brolang`. Release builds use `lto = "fat"`,
+`codegen-units = 1`, `panic = "abort"`, and `strip = "symbols"` for a small,
+fast, single-file binary.
 
 ## Running programs
 
@@ -203,6 +230,17 @@ A few classics:
 | `fibonacci.bro` | recursion, loops, string concat |
 | `brainrot.bro` | maximum brainrot, fully functional |
 
+## Documentation
+
+The full documentation site lives in [`sites/`](sites/README.md): a small,
+dependency-free static site with the language reference, standard library,
+examples, and error catalogue. Open `sites/index.html` in a browser, or:
+
+```bash
+python3 -m http.server 8000 --directory sites
+# http://localhost:8000
+```
+
 ## Architecture
 
 ```
@@ -250,6 +288,15 @@ cargo test
 The suite covers the lexer, parser, AST, interpreter, scoping, recursion,
 builtins, runtime errors, brainrot keywords, `bro` termination, and the REPL's
 block-buffering behavior.
+
+### CI
+
+GitHub Actions runs on every push and pull request across `ubuntu-latest`,
+`windows-latest`, and `macos-latest`: `cargo fmt --check`, clippy with
+`-D warnings`, `cargo test --all-targets`, a release build, and smoke-testing
+the examples. Pushing a `v*` tag triggers the release workflow, which builds
+and attaches prebuilt binaries for Linux (x86_64 + aarch64), Windows (x86_64),
+and macOS (x86_64 + aarch64).
 
 ## How to contribute
 

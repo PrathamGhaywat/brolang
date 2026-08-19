@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Standard library — Brolang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">brolang<span>.</span></a>
+            <div class="links">
+                <a href="index.html">home</a>
+                <a href="syntax.html">syntax</a>
+                <a href="builtins.html">stdlib</a>
+                <a href="examples.html">examples</a>
+                <a href="errors.html">errors</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Standard library</h1>
+        <p class="tagline">all of it actually works.</p>
+
+        <h2>Useful ones</h2>
+        <table>
+            <tr><th>Builtin</th><th>What it does</th></tr>
+            <tr><td><code>print(...)</code> / <code>yap(...)</code></td><td>print space-joined values</td></tr>
+            <tr><td><code>rizz(x)</code></td><td>convert a value to a string</td></tr>
+            <tr><td><code>aura(x)</code></td><td>convert to a number (<code>"42"</code> → <code>42</code>, <code>true</code> → <code>1</code>)</td></tr>
+            <tr><td><code>mog(a, b)</code></td><td>max</td></tr>
+            <tr><td><code>fanum_tax(a, b)</code></td><td><code>a - b</code></td></tr>
+            <tr><td><code>diff(a, b)</code></td><td><code>abs(a - b)</code></td></tr>
+            <tr><td><code>abs(x)</code></td><td>absolute value</td></tr>
+            <tr><td><code>len(x)</code></td><td>string length or array length</td></tr>
+            <tr><td><code>push(arr, x)</code></td><td>append to an array (in place)</td></tr>
+            <tr><td><code>pop(arr)</code></td><td>remove and return the last element</td></tr>
+            <tr><td><code>input()</code></td><td>read a line from stdin</td></tr>
+            <tr><td><code>rng()</code></td><td>random float in <code>[0, 1)</code></td></tr>
+        </table>
+
+        <h2>Truthiness helpers</h2>
+        <table>
+            <tr><th>Builtin</th><th>What it does</th></tr>
+            <tr><td><code>sus(x)</code></td><td>truthiness</td></tr>
+            <tr><td><code>cooked(x)</code> / <code>delulu(x)</code></td><td><code>not sus(x)</code></td></tr>
+            <tr><td><code>mew(x)</code> / <code>looksmax(x)</code> / <code>glaze(x)</code></td><td>identity, but confident</td></tr>
+        </table>
+
+        <h2>Pure flavor</h2>
+        <table>
+            <tr><th>Builtin</th><th>What it does</th></tr>
+            <tr><td><code>touch_grass()</code></td><td>prints <code>go outside bro</code></td></tr>
+            <tr><td><code>lock_in()</code></td><td>does nothing, with great focus</td></tr>
+            <tr><td><code>let_him_cook()</code></td><td>prints <code>LET HIM COOK.</code></td></tr>
+            <tr><td><code>sigma_grindset()</code></td><td>motivational content</td></tr>
+            <tr><td><code>six_seven()</code></td><td>prints <code>bro is 6'7 and this function serves no purpose</code>. it has no purpose</td></tr>
+            <tr><td><code>ratio(x)</code></td><td>prints <code>L + ratio</code> if truthy, else <code>W</code></td></tr>
+            <tr><td><code>crashout()</code></td><td>raises a runtime error. do not recover</td></tr>
+        </table>
+
+        <h2>In action</h2>
+        <pre><code><span class="keyword">sigma</span> aura = 100 bro
+<span class="keyword">sigma</span> grindset = [] bro
+
+<span class="keyword">rizz</span> farm_aura() bro
+    aura = aura + 10 bro
+    <span class="keyword">gyatt</span> aura bro
+<span class="keyword">end</span> bro
+
+push(grindset, "mew") bro
+push(grindset, "looksmaxxing") bro
+
+print("the grindset: " + rizz(grindset)) bro
+print("grindset length: " + len(grindset)) bro
+ratio(aura) bro
+six_seven() bro
+touch_grass() bro</code></pre>
+
+        <div class="callout warn">
+            Arrays are reference-counted, so <code>push</code> and
+            <code>pop</code> mutate the array you pass in. No need to assign
+            the result back.
+        </div>
+    </main>
+    <footer>Brolang v1.0.0 — MIT licensed. go outside bro.</footer>
+</body>
+</html>
