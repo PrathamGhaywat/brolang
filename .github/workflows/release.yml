@@ -21,45 +21,47 @@ jobs:
             target: aarch64-unknown-linux-gnu
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-          - os: macos-13
-            target: x86_64-apple-darwin
           - os: macos-14
             target: aarch64-apple-darwin
+          - os: macos-14
+            target: x86_64-apple-darwin
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
 
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ". -> target"
 
       - name: Build release binary
-        run: cargo build --release --locked
+        run: cargo build --release --locked --target ${{ matrix.target }}
 
       - name: Package
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist
-          cd target/release
+          dist="$GITHUB_WORKSPACE/dist"
+          bin="$GITHUB_WORKSPACE/target/${{ matrix.target }}/release/brolang"
+          mkdir -p "$dist"
           case "${{ matrix.os }}" in
             windows-latest)
-              cp brolang.exe ../../dist/brolang.exe
-              cd ../../dist
+              cp "$bin.exe" "$dist/brolang.exe"
+              cd "$dist"
               tar -a -c -f "brolang-${{ matrix.target }}.zip" brolang.exe
               rm brolang.exe
               ;;
             *)
-              cp brolang ../../dist/brolang
-              cd ../../dist
+              cp "$bin" "$dist/brolang"
+              cd "$dist"
               tar -czf "brolang-${{ matrix.target }}.tar.gz" brolang
               rm brolang
               ;;
           esac
-          cd ../..
-          ls -la dist
+          ls -la "$dist"
 
       - name: Smoke test
         run: |
