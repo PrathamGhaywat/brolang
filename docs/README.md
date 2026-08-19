@@ -1,6 +1,6 @@
-# Brolang documentation site
+# Brolang documentation
 
-This `sites/` folder is the Brolang documentation site: a small, dependency-free
+This `docs/` folder is the Brolang documentation site: a small, dependency-free
 static site you can open directly in a browser or host anywhere.
 
 ## Pages
@@ -19,7 +19,7 @@ There is no build step and no dependencies. Open `index.html` in a browser, or
 serve the folder:
 
 ```sh
-python3 -m http.server 8000 --directory sites
+python3 -m http.server 8000 --directory docs
 # http://localhost:8000
 ```
 

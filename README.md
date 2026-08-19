@@ -232,12 +232,12 @@ A few classics:
 
 ## Documentation
 
-The full documentation site lives in [`sites/`](sites/README.md): a small,
+The full documentation site lives in [`docs/`](docs/README.md): a small,
 dependency-free static site with the language reference, standard library,
-examples, and error catalogue. Open `sites/index.html` in a browser, or:
+examples, and error catalogue. Open `docs/index.html` in a browser, or:
 
 ```bash
-python3 -m http.server 8000 --directory sites
+python3 -m http.server 8000 --directory docs
 # http://localhost:8000
 ```
 
